@@ -1,0 +1,8 @@
+pandas
+numpy
+sqlalchemy
+groq
+python-dotenv
+sqlglot
+streamlit
+plotly
