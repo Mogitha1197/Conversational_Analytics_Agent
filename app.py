@@ -12,6 +12,24 @@ BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
 DB_PATH = BASE_DIR / "database" / "olist.db"
 
+# ---------------- DOWNLOAD DATABASE ----------------
+
+import urllib.request
+
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+DATABASE_URL = "https://huggingface.co/datasets/mogitha1197/queryflow-database/resolve/main/olist.db"
+
+if not DB_PATH.exists():
+    try:
+        with st.spinner("Downloading QueryFlow database..."):
+            temp_path = str(DB_PATH) + ".download"
+            urllib.request.urlretrieve(DATABASE_URL, temp_path)
+            Path(temp_path).replace(DB_PATH)
+    except Exception as error:
+        st.error(f"Database download failed: {error}")
+        st.stop()
+
 sys.path.insert(0, str(SRC_DIR))
 
 from analytics_pipeline import run_analytics
