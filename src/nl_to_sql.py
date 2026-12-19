@@ -9,11 +9,16 @@ from groq import Groq
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-API_KEY = os.getenv("GROQ_API_KEY")
-MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-if not API_KEY:
-    raise ValueError("GROQ_API_KEY not found in .env file")
+if not GROQ_API_KEY:
+    try:
+        GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        GROQ_API_KEY = None
+
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY not configured")
 
 client = Groq(api_key=API_KEY)
 
