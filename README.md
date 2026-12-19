@@ -8,7 +8,7 @@ Powered by Groq LLMs, Python and SQLite, QueryFlow converts business questions i
 
 ##  Live Demo
 
-**[Launch QueryFlow](https://conversationalanalyticsagent-jysfscwowv3le7mqz5virm.streamlit.app/)**
+**[Launch QueryFlow](https://conversationalanalyticsagent-jysfscwovw3le7mqz5virm.streamlit.app/)**
 
 ##  Project Overview
 
