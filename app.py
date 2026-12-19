@@ -14,7 +14,7 @@ DB_PATH = BASE_DIR / "database" / "olist.db"
 
 # ---------------- DOWNLOAD DATABASE ----------------
 
-import urllib.request
+import requests
 
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
@@ -23,9 +23,26 @@ DATABASE_URL = "https://huggingface.co/datasets/mogitha1197/queryflow-database/r
 if not DB_PATH.exists():
     try:
         with st.spinner("Downloading QueryFlow database..."):
-            temp_path = str(DB_PATH) + ".download"
-            urllib.request.urlretrieve(DATABASE_URL, temp_path)
-            Path(temp_path).replace(DB_PATH)
+
+            response = requests.get(
+                DATABASE_URL,
+                stream=True,
+                timeout=(30, 600)
+            )
+            response.raise_for_status()
+
+            temp_path = DB_PATH.with_suffix(".db.download")
+
+            with open(temp_path, "wb") as file:
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        file.write(chunk)
+
+            if temp_path.stat().st_size == 0:
+                raise Exception("Downloaded database is empty.")
+
+            temp_path.replace(DB_PATH)
+
     except Exception as error:
         st.error(f"Database download failed: {error}")
         st.stop()
