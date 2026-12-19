@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
+import streamlit as st
 
 # Load environment variables
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +21,7 @@ if not GROQ_API_KEY:
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY not configured")
 
-client = Groq(api_key=API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
 
 # Load database schema
 SCHEMA_PATH = BASE_DIR / "database" / "schema.json"
