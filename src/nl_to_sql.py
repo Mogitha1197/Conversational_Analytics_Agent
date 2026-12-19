@@ -20,7 +20,7 @@ if not GROQ_API_KEY:
 
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY not configured")
-
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 client = Groq(api_key=GROQ_API_KEY)
 
 # Load database schema
