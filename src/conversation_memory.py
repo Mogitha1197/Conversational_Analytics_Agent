@@ -1,7 +1,9 @@
+#Stores previous interactions so that AI understands follow-up questions.
 
 class ConversationMemory:
 
     def __init__(self, max_turns=5):
+        #Stores upto 5 recent conversations
         self.history = []
         self.max_turns = max_turns
 
