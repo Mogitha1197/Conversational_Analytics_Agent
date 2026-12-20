@@ -1,23 +1,29 @@
-
 import pandas as pd
 from pathlib import Path
 from sqlalchemy import create_engine, text, event
 
-# 1. Define paths
+#- SQLAlchemy creates and manages database connections.
+# text helps execute SQL statements.
+# event lets you register database connection behavior
+
+# Define paths
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+#parent moves to one upward directory
 
 DATA_DIR = BASE_DIR / "data" / "processed"
 DB_DIR = BASE_DIR / "database"
 
 DB_DIR.mkdir(parents=True, exist_ok=True)
+#mkdir creates a directory
 
 DB_PATH = DB_DIR / "olist.db"
 
-# 2. Create database connection
+# Create database connection
 engine = create_engine(f"sqlite:///{DB_PATH}")
 
 
-# 3. Enable foreign key enforcement
+# Enable foreign key enforcement
 @event.listens_for(engine, "connect")
 def enable_foreign_keys(dbapi_connection, connection_record):
     cursor = dbapi_connection.cursor()
@@ -25,7 +31,7 @@ def enable_foreign_keys(dbapi_connection, connection_record):
     cursor.close()
 
 
-# 4. Define table schemas
+# Define table schemas
 schemas = [
 
     """
@@ -138,8 +144,7 @@ schemas = [
 ]
 
 
-# 5. Import order
-# Parent tables must be imported before child tables
+# Import order: Parent tables must be imported before child tables
 import_order = [
     "olist_customers_dataset",
     "olist_products_dataset",
@@ -153,7 +158,7 @@ import_order = [
 ]
 
 
-# 6. Map CSV names to SQL table names
+# Map CSV names to SQL table names
 table_names = {
     "olist_customers_dataset": "customers",
     "olist_products_dataset": "products",
@@ -167,7 +172,7 @@ table_names = {
 }
 
 
-# 7. Reset and create database tables
+# Reset and create database tables
 print("Creating database tables...")
 
 with engine.begin() as connection:
@@ -186,7 +191,7 @@ with engine.begin() as connection:
         connection.execute(text(schema))
 
 
-# 8. Insert CSV data into database
+# Insert CSV data into database
 print("\nImporting datasets...\n")
 
 for csv_name in import_order:
@@ -211,7 +216,7 @@ for csv_name in import_order:
     print(f"Imported {sql_table}: {len(df)} rows")
 
 
-# 9. Create indexes for frequently joined columns
+# Create indexes for frequently joined columns
 indexes = [
     "CREATE INDEX idx_orders_customer ON orders(customer_id)",
     "CREATE INDEX idx_items_product ON order_items(product_id)",
@@ -227,8 +232,8 @@ with engine.begin() as connection:
         connection.execute(text(index))
 
 
-# 10. Verify database
-print("\n========== DATABASE SUMMARY ==========")
+# Verify database
+print("\n DATABASE SUMMARY ")
 
 with engine.connect() as connection:
 
