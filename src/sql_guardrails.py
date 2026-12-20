@@ -1,3 +1,4 @@
+#Checks whether the AI-generated SQL is valid and safe before executing it
 
 import json
 import sqlite3
@@ -6,10 +7,7 @@ from pathlib import Path
 import sqlglot
 from sqlglot import exp
 
-
-# ==========================================
-# 1. PROJECT CONFIGURATION
-# ==========================================
+# PRroject Configuration
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -18,10 +16,7 @@ SCHEMA_PATH = BASE_DIR / "database" / "schema.json"
 
 MAX_ROWS = 100
 
-
-# ==========================================
-# 2. LOAD DATABASE SCHEMA
-# ==========================================
+# Load database schema
 
 if not SCHEMA_PATH.exists():
     raise FileNotFoundError(
@@ -35,10 +30,7 @@ ALLOWED_TABLES = {
     table.lower() for table in DATABASE_SCHEMA.keys()
 }
 
-
-# ==========================================
-# 3. CHECK DATABASE COLUMNS
-# ==========================================
+# Check database columns
 
 def check_database_columns(sql):
 
@@ -73,9 +65,7 @@ def check_database_columns(sql):
         return False, f"Database validation failed: {error}"
 
 
-# ==========================================
-# 4. VALIDATE SQL QUERY
-# ==========================================
+# Validate SQL query 
 
 def validate_sql(sql):
 
@@ -84,17 +74,11 @@ def validate_sql(sql):
 
     sql = sql.strip()
 
-    # --------------------------------------
     # Check database availability
-    # --------------------------------------
-
     if not DB_PATH.exists():
         return False, "Database file not found.", None
 
-    # --------------------------------------
     # Parse SQL using SQLGlot
-    # --------------------------------------
-
     try:
 
         statements = sqlglot.parse(
@@ -112,17 +96,12 @@ def validate_sql(sql):
 
         return False, f"Invalid SQL syntax: {error}", None
 
-    # --------------------------------------
     # Allow SELECT and UNION queries only
-    # --------------------------------------
-
     if not isinstance(tree, (exp.Select, exp.SetOperation)):
         return False, "Only SELECT queries are allowed.", None
 
-    # --------------------------------------
-    # Check for dangerous SQL operations
-    # --------------------------------------
 
+    # Check for dangerous SQL operations
     forbidden_expressions = (
         exp.Insert,
         exp.Update,
@@ -138,10 +117,7 @@ def validate_sql(sql):
         if isinstance(expression, forbidden_expressions):
             return False, "Dangerous SQL operation detected.", None
 
-    # --------------------------------------
     # Check referenced tables
-    # --------------------------------------
-
     cte_names = {
         cte.alias_or_name.lower()
         for cte in tree.find_all(exp.CTE)
@@ -164,10 +140,7 @@ def validate_sql(sql):
         if table_name not in ALLOWED_TABLES:
             return False, f"Unknown table: {table_name}", None
 
-    # --------------------------------------
     # Enforce maximum result rows
-    # --------------------------------------
-
     limit_node = tree.args.get("limit")
 
     if limit_node is None:
@@ -198,16 +171,10 @@ def validate_sql(sql):
                 exp.Literal.number(MAX_ROWS)
             )
 
-    # --------------------------------------
     # Convert to SQLite SQL
-    # --------------------------------------
-
     safe_sql = tree.sql(dialect="sqlite")
 
-    # --------------------------------------
     # Validate actual tables and columns
-    # --------------------------------------
-
     valid, message = check_database_columns(safe_sql)
 
     if not valid:
@@ -216,10 +183,7 @@ def validate_sql(sql):
     return True, "SQL query passed all guardrails.", safe_sql
 
 
-# ==========================================
-# 5. MAIN TEST PROGRAM
-# ==========================================
-
+#Test Program
 if __name__ == "__main__":
 
     test_queries = [
@@ -264,9 +228,8 @@ if __name__ == "__main__":
 
     for index, query in enumerate(test_queries, start=1):
 
-        print("\n================================")
+        print("\n")
         print(f"TEST {index}")
-        print("================================")
 
         print("Original SQL:")
         print(query)
