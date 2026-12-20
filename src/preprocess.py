@@ -1,3 +1,5 @@
+#Cleans the original Olist CSV datasets before storing them in the database
+
 import pandas as pd
 import json
 from pathlib import Path
