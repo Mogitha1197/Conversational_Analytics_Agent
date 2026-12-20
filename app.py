@@ -6,13 +6,13 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# ---------------- PATHS ----------------
+# PATHS 
 
 BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
 DB_PATH = BASE_DIR / "database" / "olist.db"
 
-# ---------------- DOWNLOAD DATABASE ----------------
+# DOWNLOAD DATABASE 
 
 import requests
 
@@ -52,7 +52,7 @@ sys.path.insert(0, str(SRC_DIR))
 from analytics_pipeline import run_analytics
 from conversation_memory import ConversationMemory
 
-# ---------------- PAGE CONFIG ----------------
+# PAGE CONFIG 
 
 st.set_page_config(
     page_title="QueryFlow | AI Analytics",
@@ -60,7 +60,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------------- SESSION STATE ----------------
+# SESSION STATE 
 
 if "memory" not in st.session_state:
     st.session_state.memory = ConversationMemory(max_turns=5)
@@ -71,7 +71,7 @@ if "messages" not in st.session_state:
 if "pending_question" not in st.session_state:
     st.session_state.pending_question = None
 
-# ---------------- CUSTOM CSS ----------------
+# CUSTOM CSS 
 
 st.markdown("""
 <style>
@@ -81,17 +81,19 @@ st.markdown("""
 
     [data-testid="stSidebar"] {
         background-color: #111827;
+        [data-testid="stVerticalBlock"] {
+        gap: 0.7rem;}
     }
 
     .main-title {
         font-size: 34px;
         font-weight: 750;
-        color: #f8fafc;
+        color: #4ef5ec;
         margin-bottom: 4px;
     }
 
     .subtitle {
-        color: #94a3b8;
+        color: #f274be;
         font-size: 20px;
         margin-bottom: 25px;
     }
@@ -143,7 +145,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------- KPI DATA ----------------
+#  KPI DATA 
 
 @st.cache_data(ttl=300)
 def get_dashboard_metrics():
@@ -178,16 +180,26 @@ def get_dashboard_metrics():
     finally:
         connection.close()
 
-# ---------------- SIDEBAR ----------------
+#  SIDEBAR 
 
 with st.sidebar:
 
-    st.title("📊 QUERYFLOW")
-    st.caption("AI POWERED ANALYTICS")
+    st.markdown(
+        '<p style="color:#cf2d58; font-size:30px; font-weight:700; margin-top: 2px; margin-bottom:8px;">📊QUERYFLOW</p>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<p style="color:#cf2d58; font-size:18px; font-weight:700; margin-bottom:8px;">AI Powered Analytics</p>',
+        unsafe_allow_html=True
+    )
 
     st.divider()
 
-    st.subheader("Explore the Data")
+    st.markdown(
+    '<p style="color:#C084FC; font-size:20px; font-weight:700; margin-top: 2px;margin-bottom:8px;">Sample Queries to Explore</p>',
+    unsafe_allow_html=True
+    )
 
     suggested_questions = [
         "What is the total number of orders?",
@@ -209,7 +221,10 @@ with st.sidebar:
 
     st.divider()
 
-    st.subheader("Conversation")
+    st.markdown(
+       '<p style="color:#dbde4b; font-size:20px; font-weight:700; margin-bottom:8px;">Conversion Knowledge Base</p>',
+       unsafe_allow_html=True
+       )
 
     st.caption(
         f"{len(st.session_state.memory.get_history())} "
@@ -228,21 +243,21 @@ with st.sidebar:
     st.divider()
 
 
-# ---------------- HEADER ----------------
+#  HEADER 
 
 st.markdown(
-    '<div class="main-title">Conversational Analytics</div>',
+    '<div class="main-title" style"">Conversational Analytics</div>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<div class="subtitle">'
+    '<div class="subtitle" style="">'
     'Ask questions. Explore business data. Discover insights.'
     '</div>',
     unsafe_allow_html=True
 )
 
-# ---------------- KPI DASHBOARD ----------------
+#  KPI DASHBOARD 
 def display_kpi(title, value, color):
 
     st.markdown(
@@ -256,7 +271,10 @@ def display_kpi(title, value, color):
     )
 
 
-st.markdown("## Dashboard Overview")
+st.markdown(
+    '<div style="font-size:26px; font-weight:650; color:#f8fafc; margin-bottom:20px;">Dashboard Overview</div>',
+    unsafe_allow_html=True
+)
 
 metrics = get_dashboard_metrics()
 
@@ -289,7 +307,7 @@ else:
     st.warning("Database not found. Run the database setup script first.")
 
 st.divider()
-# ---------------- CHART FUNCTION ----------------
+#  CHART FUNCTION 
 
 def display_chart(df, chart_key):
 
@@ -371,10 +389,10 @@ def display_chart(df, chart_key):
             use_container_width=True
         )
 
-# ---------------- DISPLAY CHAT HISTORY ----------------
-
+#  DISPLAY CHAT HISTORY 
 st.markdown(
-    '<div class="section-title">Analytics Assistant</div>',
+    '<div class="section-title" style="font-size:26px; font-weight:650; color:#4ef5ec; margin-bottom:20px;"'
+    '>Analytics Assistant</div>',
     unsafe_allow_html=True
 )
 
@@ -426,7 +444,7 @@ for index, message in enumerate(st.session_state.messages):
                     for item in message["assumptions"]:
                         st.write("•", item)
 
-# ---------------- USER INPUT ----------------
+#  USER INPUT 
 
 question = st.chat_input(
     "Ask anything about your e-commerce data..."
@@ -437,7 +455,7 @@ if st.session_state.pending_question:
     question = st.session_state.pending_question
     st.session_state.pending_question = None
 
-# ---------------- PROCESS QUESTION ----------------
+#  PROCESS QUESTION 
 
 if question:
 
