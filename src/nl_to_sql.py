@@ -1,3 +1,4 @@
+#Converts a user's natural-language question into an SQL query using the Groq API.
 
 import os
 import json
@@ -20,8 +21,10 @@ if not GROQ_API_KEY:
 
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY not configured")
+
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 client = Groq(api_key=GROQ_API_KEY)
+
 
 # Load database schema
 SCHEMA_PATH = BASE_DIR / "database" / "schema.json"
@@ -59,6 +62,7 @@ def generate_sql(user_question, conversation_history=None):
 
     for index, turn in enumerate(conversation_history, start=1):
         history_text += f"""
+
 Previous interaction {index}:
 Question: {turn['question']}
 SQL: {turn['sql']}
