@@ -1,9 +1,8 @@
-
 import pandas as pd
 import json
 from pathlib import Path
 
-# 1. Define folder paths
+# Define folder paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -12,7 +11,7 @@ PROCESSED_DIR = BASE_DIR / "data" / "processed"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 
-# 2. Load all CSV files
+# Load all CSV files
 csv_files = list(RAW_DIR.glob("*.csv"))
 
 if not csv_files:
@@ -36,7 +35,7 @@ for file in csv_files:
     print(f"{table_name}: {df.shape}")
 
 
-# 3. Preprocessing function
+# Preprocessing function
 def clean_dataset(df):
 
     df = df.copy()
@@ -70,7 +69,7 @@ def clean_dataset(df):
     return df, duplicate_count
 
 
-# 4. Clean every dataset
+# Clean every dataset
 cleaned_datasets = {}
 report = {}
 
@@ -99,7 +98,7 @@ for name, df in datasets.items():
     }
 
 
-# 5. Save cleaned datasets
+# Save cleaned datasets
 for name, df in cleaned_datasets.items():
 
     output_path = PROCESSED_DIR / f"{name}.csv"
@@ -109,7 +108,7 @@ for name, df in cleaned_datasets.items():
     print(f"Saved: {output_path.name}")
 
 
-# 6. Save preprocessing report
+# Save preprocessing report
 report_path = PROCESSED_DIR / "preprocessing_report.json"
 
 with open(report_path, "w", encoding="utf-8") as file:
@@ -117,8 +116,8 @@ with open(report_path, "w", encoding="utf-8") as file:
     json.dump(report, file, indent=4, default=str)
 
 
-# 7. Display final summary
-print("\n========== PREPROCESSING COMPLETE ==========")
+# Display final summary
+print("\n PREPROCESSING COMPLETE ")
 
 for name, df in cleaned_datasets.items():
 
