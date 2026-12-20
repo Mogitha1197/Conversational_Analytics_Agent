@@ -1,3 +1,4 @@
+# Controls the complete analytics workflow that connects all your backend components.
 
 from nl_to_sql import generate_sql
 from sql_guardrails import validate_sql
@@ -104,7 +105,7 @@ if __name__ == "__main__":
         try:
             result = run_analytics(question, memory)
 
-            print("\n========== ANALYTICS RESULT ==========")
+            print("\n ANALYTICS RESULT ")
 
             print("\nStatus:")
             print(result["success"])
