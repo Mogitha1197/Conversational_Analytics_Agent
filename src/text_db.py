@@ -1,3 +1,4 @@
+#Contains predefined SQL queries to test and analyse the database independently
 
 import pandas as pd
 from pathlib import Path
