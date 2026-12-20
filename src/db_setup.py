@@ -1,4 +1,4 @@
-#Creates your SQLite database and imports the cleaned datasets into their respective tables.
+#Creates SQLite database and imports the cleaned datasets into their respective tables.
 
 import pandas as pd
 from pathlib import Path
