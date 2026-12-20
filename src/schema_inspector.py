@@ -1,20 +1,21 @@
+#Automatically examines SQLite database and creates a JSON file describing its schema for the LLM
 
 from pathlib import Path
 from sqlalchemy import create_engine, inspect
 import json
 
-# 1. Database path
+# Database path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 DB_PATH = BASE_DIR / "database" / "olist.db"
 
 engine = create_engine(f"sqlite:///{DB_PATH}")
 
-# 2. Create inspector
+# Create inspector
 inspector = inspect(engine)
 
 
-# 3. Extract schema information
+# Extract schema information
 def get_database_schema():
 
     schema = {}
@@ -58,10 +59,10 @@ def get_database_schema():
     return schema
 
 
-# 4. Display schema
+# Display schema
 database_schema = get_database_schema()
 
-print("\n========== DATABASE SCHEMA ==========\n")
+print("\n DATABASE SCHEMA \n")
 
 for table, details in database_schema.items():
 
@@ -87,7 +88,7 @@ for table, details in database_schema.items():
         )
 
 
-# 5. Save schema as JSON
+# Save schema as JSON
 OUTPUT_PATH = BASE_DIR / "database" / "schema.json"
 
 with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
