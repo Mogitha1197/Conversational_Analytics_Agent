@@ -1,3 +1,4 @@
+#Executes validated SQL queries against your SQLite database and returns the results.
 
 import sqlite3
 import time
@@ -34,11 +35,12 @@ def execute_query(sql):
 
     try:
         connection = sqlite3.connect(
-            f"file:{DB_PATH.as_posix()}?mode=ro",
+            f"file:{DB_PATH.as_posix()}?mode=ro", #read only mode
             uri=True,
             timeout=5
         )
 
+        #allows the application to access database rows using column names
         connection.row_factory = sqlite3.Row
 
         # Enforce read-only execution
